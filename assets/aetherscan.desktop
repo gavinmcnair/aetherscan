@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Aetherscan
+GenericName=Network Scanner
+Comment=Scan IP addresses and ports on the network
+Exec=aetherscan
+Icon=aetherscan
+Terminal=false
+Categories=Network;Utility;
+Keywords=ip;port;scanner;network;ping;lan;
+StartupWMClass=aetherscan

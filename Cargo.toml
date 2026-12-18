@@ -1,0 +1,46 @@
+[package]
+name = "aetherscan"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+license = "GPL-2.0-only"
+description = "A fast network scanner with a native Wayland interface: what is on the network, what it runs, and what is filtered"
+readme = "README.md"
+keywords = ["network", "scanner", "lan", "wayland", "discovery"]
+categories = ["command-line-utilities", "network-programming"]
+default-run = "aetherscan"
+
+[dependencies]
+# GUI. X11 is deliberately not compiled in: the only backend is Wayland.
+eframe = { version = "0.32.3", default-features = false, features = ["accesskit", "default_fonts", "glow", "wayland"] }
+egui_extras = { version = "0.32.3", default-features = false }
+winit = { version = "0.30", default-features = false, features = ["wayland", "wayland-dlopen", "wayland-csd-adwaita"] }
+rfd = { version = "0.15.4", default-features = false, features = ["xdg-portal", "async-std"] }
+zbus = { version = "5.5", default-features = false, features = ["async-io", "blocking-api"] }
+
+# Networking
+libc = "0.2"
+nix = { version = "0.30", features = ["net", "poll", "resource", "hostname"] }
+socket2 = { version = "0.6", features = ["all"] }
+getrandom = "0.3"
+
+# Everything else
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+fancy-regex = "0.14"
+regex = "1"
+serde = { version = "1", features = ["derive"] }
+toml = "0.8"
+
+[dev-dependencies]
+egui_kittest = "0.32.3"
+
+[profile.release]
+lto = "thin"
+strip = true
+
+# For packages: smaller (about 15 MB rather than 21) but slow to build.
+# cargo build --profile dist
+[profile.dist]
+inherits = "release"
+lto = "fat"
+codegen-units = 1
